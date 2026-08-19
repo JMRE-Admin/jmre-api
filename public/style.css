@@ -1,0 +1,645 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+  /* Base Layout Settings */
+  .jmre-dashboard {
+    background-color: #1d3557; /* Main Brand Color */
+    color: #b7daee; /* FIXED: Changed from dark blue to readable light blue */
+    font-family: 'Roboto', sans-serif;
+    padding: 60px 20px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    width: 100%; /* Ensure full width */
+    margin: 0 auto; /* Center horizontally in parent */
+  }
+
+  /* Reset default box sizing within app space */
+  .jmre-dashboard *,
+  .jmre-dashboard *::before,
+  .jmre-dashboard *::after {
+    box-sizing: border-box;
+  }
+
+  body, 
+  .entry-content, 
+  .site-content, 
+  #page, 
+  #content {
+    background-color: #11243F !important;
+  }
+
+  .jmre-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto !important;
+  }
+
+  /* Container state utility classes */
+  .jmre-hidden {
+    display: none !important;
+    opacity: 0;
+  }
+
+  /* --- ACCESS GATE / LOGIN CARD --- */
+  .jmre-auth-card {
+    background: #1d3557;
+    border: 1px solid rgb(183, 218, 238);
+    border-radius: 12px;
+    padding: 48px 36px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    max-width: 480px;
+    margin: 40px auto 0 auto;
+  }
+
+  .jmre-brand-logo {
+    width: 230px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto 6px auto !important;
+    display: block;
+  }
+
+  .jmre-auth-title {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px 0;
+    color: #b7daee;
+  }
+
+  .jmre-auth-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(183, 218, 238, 0.85);
+    margin-bottom: 28px;
+  }
+
+  .jmre-auth-error {
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 14px;
+    display: none;
+    font-weight: 500;
+  }
+
+  .jmre-contact-support {
+    margin-top: 24px;
+    font-size: 12.5px;
+    color: rgba(183, 218, 238, 0.65);
+    line-height: 1.6;
+  }
+
+  .jmre-contact-support strong {
+    color: rgba(183, 218, 238, 0.9);
+    font-weight: 500;
+  }
+
+  .jmre-contact-link {
+    color: #ffc982;
+    text-decoration: none;
+    transition: color 0.2s, opacity 0.2s;
+  }
+
+  .jmre-contact-link:hover {
+    color: #b7daee;
+    text-decoration: underline;
+    opacity: 1;
+  }
+
+  /* --- APP CONFIGURATION PANEL --- */
+  .jmre-config-panel {
+    background: rgba(183, 218, 238, 0.04);
+    border: 1px solid rgba(183, 218, 238, 0.12);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 40px;
+  }
+
+  .jmre-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffc982;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .jmre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 580px) {
+    .jmre-grid { grid-template-columns: 1fr; }
+  }
+
+  .jmre-field-wrap {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .jmre-field-wrap:last-child {
+    margin-bottom: 0;
+  }
+
+  .jmre-input, .jmre-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(29, 53, 87, 0.6);
+    border: 1px solid rgba(183, 218, 238, 0.2);
+    border-radius: 6px;
+    color: #ffffff !important;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .jmre-login-input {
+    padding: 14px 44px 14px 16px;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0.1em;
+    border-radius: 8px;
+  }
+
+  /* Show/Hide Password Toggle Button */
+  .jmre-pass-toggle-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: rgba(183, 218, 238, 0.6);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+  }
+
+  .jmre-pass-toggle-btn:hover {
+    color: #ffc982;
+  }
+
+  .jmre-pass-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .jmre-select {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(29, 53, 87, 0.6);
+    border: 1px solid rgba(183, 218, 238, 0.2);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: #b7daee; 
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23b7daee'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+  }
+
+  .jmre-select option {
+    background-color: #1d3557; 
+    color: #b7daee;
+  }
+
+  .jmre-input::placeholder, .jmre-textarea::placeholder {
+    color: rgba(183, 218, 238, 0.4);
+  }
+
+  .jmre-input:focus, .jmre-select:focus, .jmre-textarea:focus {
+    border-color: #ffc982;
+    box-shadow: 0 0 0 2px rgba(255, 201, 130, 0.15);
+  }
+
+  /* Accordion Controls */
+  .jmre-accordion-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: rgba(183, 218, 238, 0.7);
+    font-size: 13px;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    padding: 4px 0;
+    user-select: none;
+  }
+
+  .jmre-accordion-trigger strong { color: #b7daee; }
+  .jmre-accordion-trigger svg { transition: transform 0.2s ease; fill: currentColor; }
+  .jmre-accordion-trigger.is-open svg { transform: rotate(180deg); }
+
+  .jmre-accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease-out, margin-top 0.25s ease-out;
+  }
+
+  .jmre-textarea {
+    resize: vertical;
+    min-height: 75px;
+  }
+
+  /* Step Structural Architecture */
+  .jmre-step-container {
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  /* Typography Base */
+  .jmre-section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffc982;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .jmre-section-title {
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px 0;
+    color: #ffffff;
+  }
+
+  .jmre-section-title em {
+    font-style: italic;
+    color: #ffc982;
+    font-weight: 400;
+  }
+
+  .jmre-section-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(183, 218, 238, 0.85);
+    margin-bottom: 32px;
+  }
+
+  /* Interactive Cards */
+  .jmre-interactive-card {
+    background: rgba(183, 218, 238, 0.03);
+    border: 1px solid rgba(183, 218, 238, 0.08);
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  .jmre-card-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .jmre-label-required {
+    color: #ffc982;
+    margin-left: 2px;
+  }
+
+  .jmre-label-optional {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(183, 218, 238, 0.65);
+    margin-left: 4px;
+  }
+
+  .jmre-label-spacer { margin-top: 28px; }
+
+  /* Selector Buttons */
+  .jmre-selector-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .jmre-selector-btn {
+    flex: 1;
+    background: rgba(29, 53, 87, 0.5);
+    border: 1px solid rgba(183, 218, 238, 0.15);
+    color: #ffffff;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .jmre-selector-btn:hover { border-color: rgba(255, 201, 130, 0.5); }
+  .jmre-selector-btn.is-selected {
+    background: #ffc982;
+    border-color: #ffc982;
+    color: #1d3557;
+  }
+
+  /* Style Selection Grid */
+  .jmre-style-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 540px) {
+    .jmre-style-grid { grid-template-columns: 1fr; }
+  }
+
+  .jmre-style-card {
+    background: rgba(29, 53, 87, 0.4);
+    border: 1px solid rgba(183, 218, 238, 0.12);
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    user-select: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+
+  .jmre-style-card:hover {
+    border-color: rgba(183, 218, 238, 0.3);
+    background: rgba(29, 53, 87, 0.6);
+  }
+
+  .jmre-style-card.is-active {
+    border-color: #ffc982;
+    background: rgba(255, 201, 130, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(255, 201, 130, 0.1);
+  }
+
+  /* Form Checkboxes */
+  .jmre-style-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(183, 218, 238, 0.35);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .jmre-style-card.is-active .jmre-style-checkbox {
+    background-color: #ffc982;
+    border-color: #ffc982;
+  }
+
+  .jmre-style-checkbox::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid #1d3557;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: none;
+    margin-bottom: 2px;
+  }
+
+  .jmre-style-card.is-active .jmre-style-checkbox::after { display: block; }
+
+  .jmre-style-content strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .jmre-style-content p {
+    margin: 0 !important; /* Prevent theme paragraph overrides */
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgba(183, 218, 238, 0.65);
+  }
+
+  .jmre-card-subtext {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(183, 218, 238, 0.65);
+    margin-bottom: 28px;
+  }
+
+  /* Buttons & Triggers */
+  .jmre-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: #ffc982;
+    color: #1d3557;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s, background-color 0.2s;
+    margin-top: 0;
+  }
+
+  .jmre-primary-btn:hover { opacity: 0.92; }
+  .jmre-primary-btn:active { transform: scale(0.99); }
+
+  /* Action Buttons Flex Wrapper & Secondary Outlined Buttons */
+  .jmre-action-buttons-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .jmre-action-buttons-wrap .jmre-primary-btn {
+    flex: 1;
+  }
+
+  .jmre-btn-secondary {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .jmre-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+  }
+
+  .jmre-btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  @media (max-width: 540px) {
+    .jmre-action-buttons-wrap {
+      flex-direction: column;
+    }
+    .jmre-btn-secondary {
+      width: 100%;
+    }
+  }
+
+  /* Disabled state for buttons when required fields are empty */
+  .jmre-primary-btn:disabled,
+  .jmre-primary-btn.is-disabled {
+    background: rgba(183, 218, 238, 0.2) !important;
+    color: rgba(183, 218, 238, 0.4) !important;
+    cursor: not-allowed !important;
+    opacity: 0.6 !important;
+    transform: none !important;
+  }
+
+  .jmre-back-trigger {
+    background: none;
+    border: none;
+    color: rgba(183, 218, 238, 0.6);
+    font-size: 13px;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    margin-bottom: 24px;
+    transition: color 0.2s;
+  }
+
+  .jmre-back-trigger:hover { color: #ffc982; }
+
+  /* --- STAGE 04: LINEUPS STYLES --- */
+  .jmre-summary-box {
+    background: rgba(29, 53, 87, 0.6);
+    border: 1px solid rgba(183, 218, 238, 0.15);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .jmre-summary-item {
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    color: rgba(183, 218, 238, 0.85);
+  }
+
+  .jmre-summary-item strong {
+    color: #ffc982;
+  }
+
+  .jmre-results-container {
+    background: rgba(29, 53, 87, 0.4);
+    border: 1px solid rgba(183, 218, 238, 0.15);
+    border-radius: 8px;
+    padding: 24px;
+    line-height: 1.7;
+    font-size: 14px;
+    color: #b7daee;
+    white-space: pre-wrap;
+  }
+
+  .jmre-spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 201, 130, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffc982;
+    animation: spin 1s ease-in-out infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .jmre-loading-wrap {
+    text-align: center;
+    padding: 40px 0;
+    color: #b7daee;
+  }
+
+  /* Card wrapper for individual generated video concepts */
+  .jmre-concept-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(183, 218, 238, 0.25);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .jmre-concept-card:hover {
+    border-color: rgba(255, 201, 130, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .jmre-concept-card:last-child {
+    margin-bottom: 0;
+  }
+
+  
+/* Modal Backdrop & Container */
+.jmre-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.jmre-modal-content {
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 24px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.jmre-hidden {
+  display: none !important;
+}

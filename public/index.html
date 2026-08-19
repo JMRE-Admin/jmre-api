@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Reel Script Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="jmre-dashboard">
+      <div class="jmre-container">
+
+        <!-- ==================== STAGE 0: PASSCODE GATE CARD ==================== -->
+        <div id="jmre-auth-screen" class="jmre-auth-card">
+          <img src="https://jmrealestatephotos.com/wp-content/uploads/2025/08/Artboard-3-copy.png" alt="JM Real Estate Photos" class="jmre-brand-logo">
+          
+          <h1 class="jmre-auth-title">Agents only</h1>
+          <p class="jmre-auth-desc">Enter access code to continue.</p>
+          
+          <div class="jmre-field-wrap">
+            <input type="password" id="jmre-passcode-input" class="jmre-input jmre-login-input" placeholder="Enter Access Code">
+            <button type="button" id="jmre-toggle-pass-btn" class="jmre-pass-toggle-btn" aria-label="Toggle password visibility">
+              <!-- Eye Hide Icon -->
+              <svg id="jmre-eye-hide" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.04 10.04 0 013.98-.863c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21m-4.22-4.22L3 3" />
+              </svg>
+              <!-- Eye Show Icon -->
+              <svg id="jmre-eye-show" class="jmre-hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+          
+          <button type="button" class="jmre-primary-btn" id="jmre-enter-btn">
+            <span>Enter Dashboard</span>
+            <svg style="width:16px; height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+
+          <div id="jmre-error-msg" class="jmre-auth-error">Incorrect access code. Please try again.</div>
+
+          <div class="jmre-contact-support">
+            <strong>Need Code? Contact Us</strong><br>
+            <a href="tel:4433635919" class="jmre-contact-link">(443) 363-5919</a> / 
+            <a href="mailto:admin@jmrealestatephotos.com" class="jmre-contact-link">admin@jmrealestatephotos.com</a>
+          </div>
+        </div>
+
+        <!-- ==================== STAGE 1+: MAIN ENGINE DASHBOARD ==================== -->
+        <div id="jmre-app-content" class="jmre-hidden">
+
+          <!-- Global Configuration Panel -->
+          <div class="jmre-config-panel">
+            <h3 class="jmre-panel-title">
+              <svg style="width:14px; height:14px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              Set this once — it shapes every script
+            </h3>
+            
+            <div class="jmre-grid">
+              <div class="jmre-field-wrap">
+                <input type="text" id="jmre-agent-name" class="jmre-input" placeholder="Agent / team name">
+              </div>
+              <div class="jmre-field-wrap">
+                <input type="text" id="jmre-market-area" class="jmre-input" placeholder="Market / area (e.g. Maryland area)">
+              </div>
+              <div class="jmre-field-wrap">
+                <input type="text" id="jmre-handle-cta" class="jmre-input" placeholder="Handle / call to action">
+              </div>
+              <div class="jmre-field-wrap">
+                <select id="jmre-tone-select" class="jmre-select">
+                  <option value="Elite & Cinematic Showcase">Elite & Cinematic Showcase</option>
+                  <option value="Warm, Inviting & Approachable">Warm, Inviting & Approachable</option>
+                  <option value="Sleek, Polished & Corporate">Sleek, Polished & Corporate</option>
+                  <option value="Vibrant, Fast-Paced & Energetic">Vibrant, Fast-Paced & Energetic</option>
+                  <option value="Sharp, No-Nonsense & Direct">Sharp, No-Nonsense & Direct</option>
+                  <option value="Expert Authority & Educational">Expert Authority & Educational</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="jmre-accordion-trigger" id="jmre-accordion-btn">
+              <svg style="width:12px; height:12px;" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+              <span><strong>Inject your unique style</strong> · optional, anchors scripts to your personal brand layout</span>
+            </button>
+            <div class="jmre-accordion-content" id="jmre-accordion-content">
+              <div style="padding-top: 12px;">
+                <textarea id="jmre-custom-style-notes" class="jmre-textarea" placeholder="Paste a few examples of your top-performing captions, sample outlines, or describe how you like to speak on camera (e.g., highly technical, warm storyteller, minimal fluff, fast-paced)."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 1 View -->
+          <div id="jmre-view-step1" class="jmre-step-container">
+            <p class="jmre-section-eyebrow">01 — Plan</p>
+            <h1 class="jmre-section-title">Plan this month's <em>shoot</em>.</h1>
+            
+            <p class="jmre-section-desc">
+              Select your ideal video volume, blend your preferred production concepts, and our engine will deliver a full matrix of high-converting, storyboard-ready concepts built around current social media algorithm trends.
+            </p>
+
+            <div class="jmre-interactive-card">
+              <label class="jmre-card-label">How many videos do you need scripts for?</label>
+              <div class="jmre-selector-group">
+                <button type="button" class="jmre-selector-btn jmre-video-count-btn" data-value="2">2</button>
+                <button type="button" class="jmre-selector-btn jmre-video-count-btn" data-value="3">3</button>
+                <button type="button" class="jmre-selector-btn jmre-video-count-btn is-selected" data-value="4">4</button>
+              </div>
+
+              <label class="jmre-card-label jmre-label-spacer">How many topics or styles do you want to cover?</label>
+              <div class="jmre-selector-group">
+                <button type="button" class="jmre-selector-btn jmre-topic-count-btn" data-value="1">1</button>
+                <button type="button" class="jmre-selector-btn jmre-topic-count-btn is-selected" data-value="2">2</button>
+                <button type="button" class="jmre-selector-btn jmre-topic-count-btn" data-value="3">3</button>
+                <button type="button" class="jmre-selector-btn jmre-topic-count-btn" data-value="4">4</button>
+              </div>
+
+              <div class="jmre-card-subtext" id="jmre-dynamic-subtext">
+                4 videos across 2 styles concepts to choose from.
+              </div>
+
+              <button type="button" class="jmre-primary-btn" id="jmre-go-styles-btn">
+                <span>Choose styles</span>
+                <svg style="width:16px; height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 View -->
+          <div id="jmre-view-step2" class="jmre-step-container jmre-hidden">
+            <button type="button" class="jmre-back-trigger" id="jmre-back-to-count-btn">
+              <svg style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+              <span>Back to video count</span>
+            </button>
+
+            <p class="jmre-section-eyebrow">02 — Plan</p>
+            <h1 class="jmre-section-title" id="jmre-step2-heading">Pick <em>2 Styles</em></h1>
+            
+            <p class="jmre-section-desc" id="jmre-step2-subtext">
+              2 style concepts selected
+            </p>
+
+            <div class="jmre-interactive-card">
+              <label class="jmre-card-label" id="jmre-styles-allocation-title">Select your preferred styles for these 4 videos:</label>
+              
+              <div class="jmre-style-grid">
+                <div class="jmre-style-card is-active" data-style="Neighborhood Spotlight">
+                  <div class="jmre-style-checkbox"></div>
+                  <div class="jmre-style-content">
+                    <strong>Neighborhood Spotlight</strong>
+                    <p>Highlighting local businesses, hidden spots, and neighborhood guides.</p>
+                  </div>
+                </div>
+
+                <div class="jmre-style-card is-active" data-style="What’s New - Trending">
+                  <div class="jmre-style-checkbox"></div>
+                  <div class="jmre-style-content">
+                    <strong>What’s New - Trending</strong>
+                    <p>Fast-paced, hook-driven content targeting viral local trends and updates.</p>
+                  </div>
+                </div>
+
+                <div class="jmre-style-card" data-style="Our Story">
+                  <div class="jmre-style-checkbox"></div>
+                  <div class="jmre-style-content">
+                    <strong>Our Story</strong>
+                    <p>Personal brand storytelling, behind-the-scenes, and authentic connection.</p>
+                  </div>
+                </div>
+
+                <div class="jmre-style-card" data-style="The City Lifestyle">
+                  <div class="jmre-style-checkbox"></div>
+                  <div class="jmre-style-content">
+                    <strong>The City Lifestyle</strong>
+                    <p>Showcasing local living, high-end amenities, and urban culture highlights.</p>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="jmre-primary-btn" id="jmre-continue-btn">
+                <span>Continue</span>
+                <svg style="width:16px; height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Customization Views -->
+          <div id="jmre-view-style1" class="jmre-step-container jmre-hidden">
+            <button type="button" class="jmre-back-trigger" id="jmre-back-to-step2-btn">
+              <svg style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+              <span>Back to styles select</span>
+            </button>
+
+            <p class="jmre-section-eyebrow">03 — Customization</p>
+            <h1 class="jmre-section-title" id="jmre-style1-heading">Style <em>1 of 1</em></h1>
+            <p class="jmre-section-desc">Fine-tune the custom variables and details for your first selected production archetype.</p>
+
+            <div class="jmre-interactive-card">
+              <div id="jmre-style1-questions-container"></div>
+              <button type="button" class="jmre-primary-btn" id="jmre-style1-next-btn" disabled>
+                <span>Next Style</span>
+                <svg style="width:16px; height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="jmre-view-style2" class="jmre-step-container jmre-hidden">
+            <button type="button" class="jmre-back-trigger" id="jmre-back-to-style1-btn">
+              <svg style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+              <span>Back to previous style</span>
+            </button>
+
+            <p class="jmre-section-eyebrow">03 — Customization</p>
+            <h1 class="jmre-section-title" id="jmre-style2-heading">Style <em>2 of 2</em></h1>
+            <p class="jmre-section-desc">Tailor technical constraints and specific highlights for your second selected category framework.</p>
+
+            <div class="jmre-interactive-card">
+              <div id="jmre-style2-questions-container"></div>
+              <button type="button" class="jmre-primary-btn" id="jmre-style2-next-btn" disabled>
+                <span>Next Style</span>
+                <svg style="width:16px; height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="jmre-view-style3" class="jmre-step-container jmre-hidden">
+            <button type="button" class="jmre-back-trigger" id="jmre-back-to-style2-btn">
+              <svg style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+              <span>Back to previous style</span>
+            </button>
+
+            <p class="jmre-section-eyebrow">03 — Customization</p>
+            <h1 class="jmre-section-title" id="jmre-style3-heading">Style <em>3 of 3</em></h1>
+            <p class="jmre-section-desc">Complete your matrix structural profiling. Our engine will synthesize all inputs above to assemble your customized content blueprint.</p>
+
+            <div class="jmre-interactive-card">
+              <div id="jmre-style3-questions-container"></div>
+              <button type="button" class="jmre-primary-btn" id="jmre-generate-ideas-btn" disabled>
+                <span>Generate ideas</span>
+                <svg style="width:16px; height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 04 — Lineups View -->
+          <div id="jmre-view-lineups" class="jmre-step-container jmre-hidden">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <p class="jmre-section-eyebrow">04 — Lineups</p>
+                <h1 class="jmre-section-title">Your Content <em>Matrix</em></h1>
+              </div>
+              <button type="button" class="jmre-back-trigger" id="jmre-back-to-lineup-btn" style="margin-top: 4px;">
+                <svg style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span>Back to lineup</span>
+              </button>
+            </div>
+            <p class="jmre-section-desc">Here are your tailor-made video scripts and concepts generated specifically from your inputs.</p>
+
+            <div class="jmre-interactive-card">
+              <!-- Summary breakdown of collected parameters -->
+              <div class="jmre-summary-box" id="jmre-summary-breakdown"></div>
+
+              <!-- Output Results Container -->
+              <div id="jmre-results-output">
+                <div class="jmre-loading-wrap">
+                  <div class="jmre-spinner"></div>
+                  <p style="margin-top: 12px; font-weight: 500;">Generating video ideas...</p>
+                </div>
+              </div>
+
+              <!-- Action Button Group (Hidden initially until content generates) -->
+              <div id="jmre-action-group" class="jmre-action-buttons-wrap jmre-hidden" style="margin-top: 24px;">
+                <button type="button" id="jmre-email-trigger-btn" class="jmre-primary-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>Send to my Email</span>
+                </button>
+
+                <button type="button" id="jmre-copy-btn" class="jmre-btn-secondary">
+                  <svg class="jmre-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
+                    <rect x="9" y="9" width="13" height="13" rx="3" ry="3"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+
+                <button type="button" id="jmre-rewrite-btn" class="jmre-btn-secondary">
+                  <svg class="jmre-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
+                    <path d="M2.5 2v6h6"></path>
+                    <path d="M2.66 15.57a10 10 0 1 0 .57-8.38L2.5 8"></path>
+                  </svg>
+                  <span>Rewrite</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- /jmre-app-content -->
+
+      </div>
+    </div>
+
+    <!-- ==================== EMAIL FORM MODAL WINDOW ==================== -->
+    <div id="jmre-email-modal" class="jmre-hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px;">
+      <div class="jmre-interactive-card" style="width: 100%; max-width: 440px; background: #1d3557; border: 1px solid rgba(183, 218, 238, 0.2); position: relative;">
+        
+        <h2 class="jmre-section-title" style="font-size: 24px; margin-bottom: 8px;">Receive Your <em>Matrix</em></h2>
+        <p class="jmre-section-desc" style="margin-bottom: 20px; font-size: 13.5px;">Enter your details below to have your generated content matrix delivered directly to your inbox.</p>
+        
+        <form id="jmre-send-email-form">
+          <div class="jmre-field-wrap">
+            <label class="jmre-card-label" for="jmre-send-agent-name" style="font-size: 12px;">Agent Name</label>
+            <input type="text" id="jmre-send-agent-name" class="jmre-input" placeholder="e.g. John Doe" required>
+          </div>
+
+          <div class="jmre-field-wrap">
+            <label class="jmre-card-label" for="jmre-send-agent-email" style="font-size: 12px;">Email Address</label>
+            <input type="email" id="jmre-send-agent-email" class="jmre-input" placeholder="e.g. john@example.com" required>
+          </div>
+
+          <button type="submit" class="jmre-primary-btn" id="jmre-submit-email-btn" style="margin-top: 16px;">
+            <span>Submit & Send</span>
+          </button>
+
+          <button type="button" class="jmre-back-trigger" id="jmre-close-email-modal-btn" style="margin-top: 16px; margin-bottom: 0; width: 100%; justify-content: center;">
+            <span>Cancel</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
