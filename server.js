@@ -191,6 +191,11 @@ app.post('/api/send-email', async (req, res) => {
   }
 });
 
+// GET /api/health
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', message: 'Server is running!' });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
