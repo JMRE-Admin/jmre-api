@@ -11,7 +11,7 @@
     <div class="jmre-dashboard">
       <div class="jmre-container">
 
-        <!-- ==================== STAGE 0: PASSCODE GATE CARD ==================== -->
+        <!-- STAGE 0: PASSCODE GATE CARD -->
         <div id="jmre-auth-screen" class="jmre-auth-card">
           <img src="https://jmrealestatephotos.com/wp-content/uploads/2025/08/Artboard-3-copy.png" alt="JM Real Estate Photos" class="jmre-brand-logo">
           
@@ -21,11 +21,11 @@
           <div class="jmre-field-wrap">
             <input type="password" id="jmre-passcode-input" class="jmre-input jmre-login-input" placeholder="Enter Access Code">
             <button type="button" id="jmre-toggle-pass-btn" class="jmre-pass-toggle-btn" aria-label="Toggle password visibility">
-              <!-- Eye Hide Icon -->
+             
               <svg id="jmre-eye-hide" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.04 10.04 0 013.98-.863c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21m-4.22-4.22L3 3" />
               </svg>
-              <!-- Eye Show Icon -->
+             
               <svg id="jmre-eye-show" class="jmre-hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -47,7 +47,7 @@
           </div>
         </div>
 
-        <!-- ==================== STAGE 1+: MAIN ENGINE DASHBOARD ==================== -->
+        <!-- STAGE 1+: MAIN ENGINE DASHBOARD -->
         <div id="jmre-app-content" class="jmre-hidden">
 
           <!-- Global Configuration Panel -->
@@ -270,7 +270,7 @@
                 </div>
               </div>
 
-              <!-- Action Button Group (Hidden initially until content generates) -->
+              <!-- Action Button Group -->
               <div id="jmre-action-group" class="jmre-action-buttons-wrap jmre-hidden" style="margin-top: 24px;">
                 <button type="button" id="jmre-email-trigger-btn" class="jmre-primary-btn">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
@@ -325,6 +325,9 @@
           <button type="submit" class="jmre-primary-btn" id="jmre-submit-email-btn" style="margin-top: 16px;">
             <span>Submit & Send</span>
           </button>
+
+          <!-- INLINE UI STATUS DISPLAY -->
+          <div id="jmre-email-status" style="display: none; margin-top: 12px; padding: 10px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; text-align: center;"></div>
 
           <button type="button" class="jmre-back-trigger" id="jmre-close-email-modal-btn" style="margin-top: 16px; margin-bottom: 0; width: 100%; justify-content: center;">
             <span>Cancel</span>

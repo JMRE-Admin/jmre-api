@@ -408,9 +408,17 @@
   var emailModal = document.getElementById('jmre-email-modal');
   var cancelEmailBtn = document.getElementById('jmre-close-email-modal-btn');
   var sendEmailForm = document.getElementById('jmre-send-email-form');
+  var statusDiv = document.getElementById('jmre-email-status');
 
   if (openEmailModalBtn && emailModal) {
     openEmailModalBtn.addEventListener('click', function() {
+      var agentNameInput = document.getElementById('jmre-agent-name');
+      var sendNameInput = document.getElementById('jmre-send-agent-name');
+      if (agentNameInput && sendNameInput && agentNameInput.value) {
+        sendNameInput.value = agentNameInput.value;
+      }
+
+      if (statusDiv) statusDiv.style.display = 'none';
       emailModal.classList.remove('jmre-hidden');
     });
   }
@@ -425,18 +433,32 @@
     sendEmailForm.addEventListener('submit', async function(e) {
       e.preventDefault();
 
+      var nameInput = document.getElementById('jmre-send-agent-name');
       var emailInput = document.getElementById('jmre-send-agent-email');
+      var submitBtn = document.getElementById('jmre-submit-email-btn');
+
+      var name = nameInput ? nameInput.value.trim() : '';
       var recipient = emailInput ? emailInput.value.trim() : '';
 
       if (!recipient || !recipient.includes('@')) {
-        alert('Please enter a valid email address.');
+        if (statusDiv) {
+          statusDiv.style.display = 'block';
+          statusDiv.style.color = '#f87171';
+          statusDiv.style.backgroundColor = 'rgba(239, 68, 68, 0.15)';
+          statusDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+          statusDiv.innerText = 'Please enter a valid email address.';
+        }
         return;
       }
 
-      var submitBtn = document.getElementById('jmre-submit-email-btn');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+      if (submitBtn) submitBtn.disabled = true;
+
+      if (statusDiv) {
+        statusDiv.style.display = 'block';
+        statusDiv.style.color = '#93c5fd';
+        statusDiv.style.backgroundColor = 'rgba(59, 130, 246, 0.1)';
+        statusDiv.style.border = '1px solid rgba(59, 130, 246, 0.3)';
+        statusDiv.innerText = 'Sending email...';
       }
 
       try {
@@ -444,26 +466,40 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            toEmail: recipient,
+            name: name,
+            email: recipient,
             content: typeof lastGeneratedHtml !== 'undefined' ? lastGeneratedHtml : ''
           })
         });
 
-        if (!response.ok) {
-          throw new Error('Failed to send email');
-        }
+        const data = await response.json();
 
-        alert('Scripts successfully sent to ' + recipient + '!');
-        emailModal.classList.add('jmre-hidden');
-        emailInput.value = '';
+        if (response.ok) {
+          if (statusDiv) {
+            statusDiv.style.color = '#4ade80';
+            statusDiv.style.backgroundColor = 'rgba(34, 197, 94, 0.15)';
+            statusDiv.style.border = '1px solid rgba(34, 197, 94, 0.3)';
+            statusDiv.innerText = `Scripts successfully sent to ${recipient}! Check your inbox.`;
+          }
+
+          setTimeout(function() {
+            emailModal.classList.add('jmre-hidden');
+            if (emailInput) emailInput.value = '';
+            if (submitBtn) submitBtn.disabled = false;
+          }, 2500);
+
+        } else {
+          throw new Error(data.error || 'Failed to send email.');
+        }
       } catch (err) {
         console.error("Email request error:", err);
-        alert('Could not send email. Please try again later.');
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Submit & Send';
+        if (statusDiv) {
+          statusDiv.style.color = '#f87171';
+          statusDiv.style.backgroundColor = 'rgba(239, 68, 68, 0.15)';
+          statusDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+          statusDiv.innerText = `Error: ${err.message}`;
         }
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   }
@@ -613,7 +649,7 @@
 
   /* ================= 10. GEMINI AI GENERATION ENGINE ================= */
   async function triggerGenerationPipeline() {
-    // 1. Client-Side Generation Limit Check
+    
     var currentCount = getGenerationCount();
     if (currentCount >= MAX_GENERATIONS) {
       alert("You have reached the maximum limit of 3 generations. Please wait 15 minutes before trying again.");
@@ -719,7 +755,7 @@
         const data = await response.json();
 
         if (data.text && resultsContainer) {
-            // Increment the counter only upon a successful response
+
             incrementGenerationCount();
 
             rawGeneratedText = data.text;

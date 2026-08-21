@@ -45,15 +45,15 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (like Postman, curl, or server-side calls)
+
     if (!origin) return callback(null, true);
 
     if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      // Print the exact blocked origin to Render logs for instant debugging
+      
       console.warn(`❌ CORS Blocked Request From Origin: ${origin}`);
-      callback(null, true); // Temporarily allow or pass through to inspect
+      callback(null, true);
     }
   },
   credentials: true
