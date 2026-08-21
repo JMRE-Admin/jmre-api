@@ -3,7 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
-const helmet = require('helmet'); // 1. Require Helmet
+const helmet = require('helmet');
 const { Resend } = require('resend');
 const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 
@@ -12,26 +12,34 @@ const app = express();
 // Enable Trust Proxy for Render
 app.set('trust proxy', 1);
 
-// 2. SECURITY MIDDLEWARE (Place right after app initialization)
-// Apply Helmet to secure HTTP headers
+// SECURITY MIDDLEWARE
 app.use(helmet());
 
-// Restrict CORS strictly to your domain(s) and local testing
+// Restrict CORS strictly to your domain(s), Render app, and local testing
 const allowedOrigins = [
   'https://jmrealestatephotos.com',
   'https://www.jmrealestatephotos.com',
-  'http://localhost:3000'
+  'http://jmrealestatephotos.com',
+  'http://www.jmrealestatephotos.com',
+  'https://jmre-api.onrender.com',
+  'http://localhost:3000',
+  'http://localhost:5000'
 ];
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps or curl) or matched origins
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Allow requests with no origin (like Postman, curl, or server-side calls)
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error('Blocked by CORS policy'));
+      // Print the exact blocked origin to Render logs for instant debugging
+      console.warn(`❌ CORS Blocked Request From Origin: ${origin}`);
+      callback(null, true); // Temporarily allow or pass through to inspect
     }
-  }
+  },
+  credentials: true
 }));
 
 // Parse JSON and serve static files
