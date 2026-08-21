@@ -13,7 +13,24 @@ const app = express();
 app.set('trust proxy', 1);
 
 // SECURITY MIDDLEWARE
-app.use(helmet());
+// Configured Helmet to allow framing on your WordPress site
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+        "frame-ancestors": [
+          "'self'",
+          "https://jmrealestatephotos.com",
+          "https://www.jmrealestatephotos.com",
+          "http://jmrealestatephotos.com",
+          "http://www.jmrealestatephotos.com"
+        ]
+      }
+    },
+    xFrameOptions: false
+  })
+);
 
 // Restrict CORS strictly to your domain(s), Render app, and local testing
 const allowedOrigins = [
