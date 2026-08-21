@@ -3,33 +3,72 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
+const helmet = require('helmet'); // 1. Require Helmet
 const { Resend } = require('resend');
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 
 const app = express();
+
+// Enable Trust Proxy for Render
+app.set('trust proxy', 1);
+
+// 2. SECURITY MIDDLEWARE (Place right after app initialization)
+// Apply Helmet to secure HTTP headers
+app.use(helmet());
+
+// Restrict CORS strictly to your domain(s) and local testing
+const allowedOrigins = [
+  'https://jmrealestatephotos.com',
+  'https://www.jmrealestatephotos.com',
+  'http://localhost:3000'
+];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps or curl) or matched origins
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Blocked by CORS policy'));
+    }
+  }
+}));
+
+// Parse JSON and serve static files
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+
 const PORT = process.env.PORT || 3000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 
-// Initialize Resend Client
 const resend = new Resend(RESEND_API_KEY);
 
-if (!GEMINI_API_KEY) {
-  console.warn('⚠️  WARNING: GEMINI_API_KEY is not set in .env');
-}
+if (!GEMINI_API_KEY) console.warn('⚠️ WARNING: GEMINI_API_KEY is not set');
+if (!RESEND_API_KEY) console.warn('⚠️ WARNING: RESEND_API_KEY is not set');
 
-if (!RESEND_API_KEY) {
-  console.warn('⚠️  WARNING: RESEND_API_KEY is not set in .env');
-}
+// Rate Limiter (IPv6 compliant)
+const generateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => {
+    const forwarded = req.headers['x-forwarded-for'];
+    const rawIp = forwarded ? forwarded.split(',')[0].trim() : (req.ip || req.socket.remoteAddress);
+    return ipKeyGenerator(rawIp);
+  },
+  handler: (req, res) => {
+    return res.status(429).json({
+      error: 'Limit reached: You can only generate 3 times every 15 minutes.'
+    });
+  }
+});
 
-app.use(cors({ origin: '*' }));
-app.use(express.json({ limit: '1mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Standard Gemini models array
+// Primary and fallback models
 const GEMINI_MODELS = [
-  'gemini-3.6-flash',
   'gemini-3.5-flash',
-  'gemini-3.1-pro-preview'
+  'gemini-2.5-pro'
 ];
 
 const geminiUrl = (model) =>
@@ -39,26 +78,30 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function callGeminiWithRetry(model, promptText, retries = 2) {
   for (let i = 0; i <= retries; i++) {
-    const response = await fetch(geminiUrl(model), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: promptText }] }]
-      })
-    });
+    try {
+      const response = await fetch(geminiUrl(model), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }]
+        })
+      });
 
-    if ((response.status === 503 || response.status === 429) && i < retries) {
-      console.warn(`Model ${model} returned ${response.status}. Retrying in 1s...`);
+      if ((response.status === 429 || response.status === 503) && i < retries) {
+        await sleep(2000 * (i + 1));
+        continue;
+      }
+
+      return response;
+    } catch (err) {
+      if (i === retries) throw err;
       await sleep(1000);
-      continue;
     }
-
-    return response;
   }
 }
 
-// POST /api/generate
-app.post('/api/generate', async (req, res) => {
+// POST /api/generate Route
+app.post('/api/generate', generateLimiter, async (req, res) => {
   if (!GEMINI_API_KEY) {
     return res.status(500).json({ error: 'Server is missing GEMINI_API_KEY.' });
   }
@@ -73,12 +116,11 @@ app.post('/api/generate', async (req, res) => {
 
   for (const model of GEMINI_MODELS) {
     try {
-      console.log(`Attempting generation with model: ${model}`);
       const response = await callGeminiWithRetry(model, prompt);
 
       if (response.status === 503 || response.status === 429) {
         lastErrorStatus = response.status;
-        lastErrorMessage = `Model ${model} unavailable (${response.status})`;
+        lastErrorMessage = `Google API quota exceeded on ${model} (${response.status}). Please wait a minute and try again.`;
         continue;
       }
 
@@ -86,18 +128,11 @@ app.post('/api/generate', async (req, res) => {
         const errData = await response.json().catch(() => ({}));
         lastErrorStatus = response.status;
         lastErrorMessage = (errData.error && errData.error.message) || `Gemini API error: ${response.status}`;
-        console.warn(`Model ${model} failed: ${lastErrorMessage}`);
         continue;
       }
 
       const data = await response.json();
-      const text =
-        data.candidates &&
-        data.candidates[0] &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts &&
-        data.candidates[0].content.parts[0] &&
-        data.candidates[0].content.parts[0].text;
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
       if (!text) {
         lastErrorStatus = 502;
@@ -108,34 +143,26 @@ app.post('/api/generate', async (req, res) => {
       return res.json({ text });
 
     } catch (err) {
-      console.error(`Request with model ${model} failed:`, err);
       lastErrorMessage = err.message;
     }
   }
 
-  return res.status(lastErrorStatus).json({ error: `Generation failed: ${lastErrorMessage}` });
+  return res.status(lastErrorStatus).json({ error: lastErrorMessage });
 });
 
 // POST /api/send-email
 app.post('/api/send-email', async (req, res) => {
-  console.log('--- Incoming Email Request ---');
-  console.log('Full Request Body:', req.body);
-
   const body = req.body || {};
-  // Added body.toEmail to capture your frontend's property
+  
   const email = body.email || body.toEmail || body.recipient || body.to || body.userEmail;
   const name = body.name || body.userName || body.fullName;
   const content = body.content || body.text || body.matrix;
 
-  console.log('Parsed Recipient Email:', email);
-
   if (!RESEND_API_KEY) {
-    console.error('Error: RESEND_API_KEY is missing in .env');
     return res.status(500).json({ error: 'Server missing RESEND_API_KEY.' });
   }
 
   if (!email) {
-    console.error('Validation Error: No email property found in request body.');
     return res.status(400).json({ error: 'Recipient email address is required.' });
   }
 
@@ -144,7 +171,7 @@ app.post('/api/send-email', async (req, res) => {
       from: 'JM Real Estate Photos <info@jmrealestatephotos.com>',
       to: [email],
       subject: 'Your Generated Content Matrix',
-      // Direct rendering of content HTML string instead of <pre> tag
+
       html: `
         <h2>Hello ${name || 'Valued User'},</h2>
         <p>Here is your generated content matrix:</p>
@@ -155,22 +182,15 @@ app.post('/api/send-email', async (req, res) => {
     });
 
     if (error) {
-      console.error('Resend API Error:', error);
       return res.status(400).json({ error: error.message });
     }
 
-    console.log('Email sent successfully:', data);
     return res.json({ success: true, data });
   } catch (err) {
-    console.error('Server Email Exception:', err);
     return res.status(500).json({ error: err.message || 'Internal server error.' });
   }
 });
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'Server is running!' });
-});
-
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });

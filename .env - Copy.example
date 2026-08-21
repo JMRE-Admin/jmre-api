@@ -1,0 +1,9 @@
+# Copy this file to .env and fill in your own key.
+# Get a key at https://aistudio.google.com/apikey
+GEMINI_API_KEY=AQ.Ab8RN6JsPLB6exeDyOzJgvcboj02YoBaZgAoa1gK4LYU3p6FJQ
+RESEND_API_KEY=re_Q5Yhtct2_9zuVHcvVVveF3fQipYevPQpR
+MY_CC_EMAIL=info@jmrealestatephotos.com
+
+
+# Optional
+PORT=3000

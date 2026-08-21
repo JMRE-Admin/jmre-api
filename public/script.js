@@ -1,5 +1,18 @@
 (function() {
   /* ================= GEMINI API CONFIGURATION ================= */
+  var API_BASE_URL = "https://jmre-api.onrender.com";
+  var MAX_GENERATIONS = 3;
+
+  /* ================= RATE LIMIT HELPER FUNCTIONS ================= */
+  function getGenerationCount() {
+    return parseInt(sessionStorage.getItem('jmre_gen_count') || '0', 10);
+  }
+
+  function incrementGenerationCount() {
+    var count = getGenerationCount() + 1;
+    sessionStorage.setItem('jmre_gen_count', count.toString());
+    return count;
+  }
 
   /* ================= 1. QUESTION REGISTRY CONFIGURATION ================= */
   var STYLE_QUESTIONS_REGISTRY = {
@@ -427,7 +440,7 @@
       }
 
       try {
-        const response = await fetch('/api/send-email', {
+        const response = await fetch(`${API_BASE_URL}/api/send-email`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -600,6 +613,13 @@
 
   /* ================= 10. GEMINI AI GENERATION ENGINE ================= */
   async function triggerGenerationPipeline() {
+    // 1. Client-Side Generation Limit Check
+    var currentCount = getGenerationCount();
+    if (currentCount >= MAX_GENERATIONS) {
+      alert("You have reached the maximum limit of 3 generations. Please wait 15 minutes before trying again.");
+      return;
+    }
+
     collectCustomizationData();
 
     var agentNameEl = document.getElementById('jmre-agent-name');
@@ -679,14 +699,17 @@
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({ 
-            prompt: promptText,
-            model: 'gemini-3.6-flash'
+            prompt: promptText
         })
     };
 
     try {
-        
-        const response = await fetch('/api/generate', fetchOptions);
+        const response = await fetch(`${API_BASE_URL}/api/generate`, fetchOptions);
+
+        if (response.status === 429) {
+            const errData = await response.json().catch(function () { return {}; });
+            throw new Error(errData.error || "You have reached the maximum limit of 3 generations per 15 minutes.");
+        }
 
         if (!response.ok) {
             const errData = await response.json().catch(function () { return {}; });
@@ -696,6 +719,9 @@
         const data = await response.json();
 
         if (data.text && resultsContainer) {
+            // Increment the counter only upon a successful response
+            incrementGenerationCount();
+
             rawGeneratedText = data.text;
 
             var rawText = data.text;
